@@ -10,6 +10,7 @@ const {Pool}=pg, app=express();
 app.disable("x-powered-by"); app.use(helmet());
 app.use(cors({origin:(process.env.CORS_ORIGINS||"").split(",").filter(Boolean)}));
 app.use(express.json({limit:"32kb"}));
+app.use((req,_res,next)=>{if(req.url.startsWith("/api/"))req.url=req.url.slice(4);next()});
 const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.NODE_ENV==="production"?{rejectUnauthorized:false}:undefined,max:5}):null;
 const secret=process.env.JWT_SECRET, key=secret?new TextEncoder().encode(secret):null;
 const sha=v=>createHash("sha256").update(v).digest("hex");
@@ -74,4 +75,5 @@ app.get("/v1/calls",ready,auth,async(req,res)=>{
   res.json({calls:q.rows,source:"database",liveMediaConnected:false});
 });
 
-const port=Number(process.env.PORT||8080);app.listen(port,"0.0.0.0",()=>console.log("Cloud Telecom API listening on "+port));
+export default app;
+if(process.env.VERCEL!=="1"){const port=Number(process.env.PORT||8080);app.listen(port,"0.0.0.0",()=>console.log("Cloud Telecom API listening on "+port));}
