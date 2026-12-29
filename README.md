@@ -1,26 +1,25 @@
 # Cloud Telecom
 
-Cloud Telecom is a multi-tenant inbound contact-center platform scaffold with two Android clients:
-- **Company Gateway**: pairs a company-owned Android handset and reports gateway/device readiness.
-- **Support Agent**: signs in as a company agent and is the future VoIP endpoint.
+Cloud Telecom is a multi-tenant inbound contact-center platform with two Android clients:
+- **Company Gateway** pairs a company-owned Android handset using a one-time pairing code and stores its issued device token using Android encrypted preferences.
+- **Support Agent** authenticates using Company ID, work email, and password against the Cloud Telecom API.
 
-## Important telephony limitation
-A normal third-party Android app cannot capture and re-stream the audio of an ongoing cellular SIM call. Android's public APIs do not expose general cellular call uplink/downlink PCM audio to ordinary apps. This repository deliberately does not use root, accessibility abuse, hidden recording, or permission bypasses. A certified OEM/carrier integration or an approved carrier-side SIP handoff is required before a real SIM-to-VoIP bridge can be enabled. The Gateway app reports this integration as unavailable rather than pretending that a call is bridged.
+## Implemented foundation
+- Next.js control-plane starter in `apps/web`.
+- Node.js API with administrator bootstrap, company creation, one-time Gateway pairing, and company-scoped agent login in `services/api`.
+- PostgreSQL tenant schema and pairing/token migrations in `database`.
+- Android Gateway and Support Agent projects in `apps/android-gateway` and `apps/android-agent`.
+- GitHub Actions workflows for web/API validation and Android debug APK artifacts.
 
-## Repository layout
-- `apps/web`: Next.js control plane and dashboards (Vercel).
-- `apps/gateway-android`: Company Gateway Android app.
-- `apps/agent-android`: Support Agent Android app.
-- `services/realtime`: authenticated WebSocket control/signalling service (Railway).
-- `database/schema.sql`: PostgreSQL schema with tenant isolation policies.
-- `telephony/`: FreeSWITCH/Kamailio integration notes and configuration templates.
+## Critical telephony limitation
+A normal third-party Android app cannot capture and re-stream the audio of an ongoing cellular SIM call. Android's public APIs do not expose general cellular-call uplink/downlink audio to ordinary apps. This repository deliberately does not use root, hidden recording, accessibility abuse, or permission bypasses. A certified OEM/carrier integration or approved carrier-side SIP handoff is required before a real SIM-to-VoIP bridge can be enabled. The Gateway reports this integration as unavailable rather than pretending that a call is bridged.
 
-## Development
-See `docs/DEPLOYMENT.md`. Copy `.env.example` to local env and configure a dedicated Neon database. Never commit secrets.
-
-## Release gates
+## Production release gates
 1. Build both Android APKs.
-2. Deploy control plane and realtime service.
-3. Run tenant-isolation tests.
-4. Complete a real two-way SIM-call audio proof on an approved Android/OEM/carrier integration.
-5. Only then enable production SIM gateway status and customer call routing.
+2. Deploy the control plane and API with dedicated Neon credentials.
+3. Run tenant-isolation and authentication tests.
+4. Deploy an authenticated SIP/WebRTC media service on a host supporting required networking.
+5. Complete a real two-way SIM-call audio proof on an approved Android/OEM/carrier integration.
+6. Only then enable production customer call routing.
+
+Never commit secrets. Do not reuse another product's database or production resources.
