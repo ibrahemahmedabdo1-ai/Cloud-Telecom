@@ -8,7 +8,7 @@ import { randomBytes, createHash } from "node:crypto";
 import { z } from "zod";
 const {Pool}=pg, app=express();
 app.disable("x-powered-by"); app.use(helmet());
-app.use(cors({origin:(process.env.CORS_ORIGINS||"").split(",").filter(Boolean)}));
+app.use(cors({origin:(process.env.CORS_ORIGINS||"https://cloud-telecom-otpprovider.vercel.app,https://cloud-telecom-git-main-otpprovider.vercel.app").split(",").map(v=>v.trim()).filter(Boolean)}));
 app.use(express.json({limit:"32kb"}));
 app.use((req,_res,next)=>{if(req.url.startsWith("/api/"))req.url=req.url.slice(4);next()});
 const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.NODE_ENV==="production"?{rejectUnauthorized:false}:undefined,max:5}):null;
