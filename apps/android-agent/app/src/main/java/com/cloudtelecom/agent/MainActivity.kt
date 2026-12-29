@@ -25,7 +25,7 @@ class MainActivity : Activity() {
         fun field(h:String,v:String="")=EditText(this).apply{hint=h;setSingleLine();setText(v);setTextColor(Color.WHITE);setHintTextColor(Color.GRAY)}
         root.addView(label("CLOUD TELECOM",13f,Color.CYAN));root.addView(label("Support Agent",28f))
         root.addView(label("Sign in with your company-issued agent account.",14f,Color.LTGRAY))
-        val api=field("Cloud Telecom API URL",prefs.getString("api_url","")?:"")
+        val api=field("Cloud Telecom API URL",prefs.getString("api_url","https://cloud-telecom-api-otpprovider.vercel.app/api")?:"https://cloud-telecom-api-otpprovider.vercel.app/api")
         val company=field("Company ID",prefs.getString("company_id","")?:"")
         val email=field("Work email",prefs.getString("email","")?:"")
         val password=field("Password").apply{inputType=129}
