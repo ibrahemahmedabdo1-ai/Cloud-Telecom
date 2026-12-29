@@ -26,7 +26,7 @@ class MainActivity : Activity() {
         fun field(h:String,v:String="")=EditText(this).apply{hint=h;setSingleLine();setText(v);setTextColor(Color.WHITE);setHintTextColor(Color.GRAY)}
         root.addView(label("CLOUD TELECOM",13f,Color.CYAN)); root.addView(label("Company Gateway",28f))
         root.addView(label("Pair this company-owned Android phone with the one-time code from your company dashboard.",14f,Color.LTGRAY))
-        val api=field("Cloud Telecom API URL",prefs.getString("api_url","")?:"")
+        val api=field("Cloud Telecom API URL",prefs.getString("api_url","https://cloud-telecom-api-otpprovider.vercel.app/api")?:"https://cloud-telecom-api-otpprovider.vercel.app/api")
         val company=field("Company ID",prefs.getString("company_id","")?:"")
         val code=field("One-time pairing code")
         val device=field("Device name","Company Gateway")
