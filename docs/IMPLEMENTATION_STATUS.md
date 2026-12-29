@@ -18,9 +18,9 @@ Last verified: 2026-12-30
 
 ## Not yet production-connected
 - Railway refused creation of a new isolated project because the current free plan resource provision limit has been reached. No existing OTPProvider Railway project was reused and no paid upgrade was made.
-- Neon DATABASE_URL and API secrets are not yet configured on a running API service. The Vercel environment-variable write was blocked by the connected platform security check.
+- The API deployment still needs \`DATABASE_URL\`, \`JWT_SECRET\`, and \`BOOTSTRAP_KEY\` configured in Vercel project \`cloud-telecom-api\`; environment-variable automation was blocked by the platform security check, so these must be added in the Vercel dashboard. No administrator has been bootstrapped yet.
 - The web dashboard is still a starter dashboard; its displayed counts are placeholders, not live telemetry.
-- There is no deployed SIP/RTP/WebRTC media plane yet.
+- Railway could not provision an isolated service under the current free-plan resource cap; no paid upgrade was made. The control API is deployed as Vercel Functions, but persistent realtime signaling and the SIP/RTP/WebRTC media plane are not deployed.
 - There is no certified Android/OEM/carrier interface for two-way cellular SIM audio. Ordinary Android apps cannot universally capture and bridge SIM-call audio. Production SIM-to-VoIP routing remains disabled.
 
 ## Release gates
